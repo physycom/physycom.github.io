@@ -98,7 +98,7 @@
   plugin: orcid.py
   file: orcid.yaml
 - id: issn:23318422
-  title: ISSN 2331-8422 - ArXiv.org
+  title: Making sure you're not a bot!
   authors: []
   publisher: ''
   date: ''
@@ -265,7 +265,7 @@
   plugin: orcid.py
   file: orcid.yaml
 - id: issn:18248039
-  title: ISSN 1824-8039 - Pos proceedings of science
+  title: Making sure you're not a bot!
   authors: []
   publisher: ''
   date: ''
@@ -400,7 +400,7 @@
   plugin: orcid.py
   file: orcid.yaml
 - id: issn:00356050
-  title: ISSN 0035-6050 - Rivista di biologia (Testo stampato)
+  title: Making sure you're not a bot!
   authors: []
   publisher: ''
   date: ''
@@ -547,7 +547,7 @@
   plugin: orcid.py
   file: orcid.yaml
 - id: issn:19727356
-  title: "ISSN 1972-7356 - La Matematica nella societ\xE0 e nella cultura"
+  title: Making sure you're not a bot!
   authors: []
   publisher: ''
   date: ''
@@ -726,7 +726,7 @@
   plugin: orcid.py
   file: orcid.yaml
 - id: issn:09513248
-  title: ISSN 0951-3248 - Institute of physics conference series
+  title: Making sure you're not a bot!
   authors: []
   publisher: ''
   date: ''
@@ -799,7 +799,7 @@
   plugin: orcid.py
   file: orcid.yaml
 - id: issn:22822593
-  title: ISSN 2282-2593 - Theoretical biology forum (Print)
+  title: Making sure you're not a bot!
   authors: []
   publisher: ''
   date: ''
@@ -1371,8 +1371,9 @@
   title: DynamicalSystemFramework
   authors:
   - Gregorio Berselli
+  - Armando Bazzani
   publisher: Zenodo
-  date: '2026-09-18'
+  date: '2026-12-11'
   link: https://doi.org/hbszpq
   orcid: 0009-0004-7797-9138
   plugin: orcid.py
