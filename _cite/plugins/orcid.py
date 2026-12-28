@@ -35,8 +35,10 @@ def main(entry):
 
     # filter id by some criteria. return true to accept, false to reject.
     def filter_id(_id):
-        # is id of certain "relationship" type
-        relationships = ["self", "version-of", "part-of"]
+        # is id of certain "relationship" type. "part-of" ids (e.g. journal issn,
+        # book isbn) identify the container, not the work itself, so citing them
+        # yields an entry for the journal/book instead of the article.
+        relationships = ["self", "version-of"]
         if not get_safe(_id, "external-id-relationship", "") in relationships:
             return False
 
@@ -113,9 +115,19 @@ def main(entry):
             # get publisher
             publisher = first(lambda s: get_safe(s, "journal-title.value", ""))
 
-            # get date
+            # get publication date, filling in missing month/day
+            def publication_date(summary):
+                year = get_safe(summary, "publication-date.year.value", "")
+                if not year:
+                    return ""
+                month = get_safe(summary, "publication-date.month.value", "") or "01"
+                day = get_safe(summary, "publication-date.day.value", "") or "01"
+                return f"{year}-{month}-{day}"
+
+            # get date, falling back to when orcid record was changed/created
             date = (
-                get_safe(work, "last-modified-date.value")
+                first(publication_date)
+                or get_safe(work, "last-modified-date.value")
                 or first(lambda s: get_safe(s, "last-modified-date.value"))
                 or get_safe(work, "created-date.value")
                 or first(lambda s: get_safe(s, "created-date.value"))
